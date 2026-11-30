@@ -164,16 +164,17 @@
     s.textContent = '.ul-cc{position:fixed;left:16px;bottom:16px;right:16px;max-width:520px;z-index:90;background:#fff;color:#0A2A33;border:1px solid #D6E3E5;border-radius:20px;padding:20px;box-shadow:0 22px 40px -24px rgba(0,0,0,.45);font:16px/1.5 Manrope,system-ui,sans-serif}'
       + '.ul-cc h2{margin:0 0 6px;font:600 18px/1.2 Outfit,Manrope,sans-serif}.ul-cc p{margin:0 0 14px;color:#46616A;font-size:15px}.ul-cc a{color:#006078}'
       + '.ul-cc .ul-b{display:flex;flex-wrap:wrap;gap:10px}.ul-cc button{min-height:46px;padding:10px 22px;border-radius:999px;border:1.5px solid #006078;background:#fff;color:#006078;font:700 15px Manrope,sans-serif;cursor:pointer}'
-      + '.ul-cc button:hover{background:#E4F1F0}.ul-cc button:focus-visible{outline:3px solid #2FBF8F;outline-offset:3px}';
+      + '.ul-cc button:hover{background:#E4F1F0}.ul-cc button:focus-visible{outline:3px solid #2FBF8F;outline-offset:3px}'
+      + '@media (max-width:599px){.ul-cc{left:8px;right:8px;bottom:8px;padding:14px 16px;border-radius:18px}.ul-cc h2{font-size:16px;margin-bottom:4px}.ul-cc p{font-size:14px;line-height:1.45;margin-bottom:10px}.ul-cc .ul-b{flex-wrap:nowrap}.ul-cc button{flex:1;min-height:44px;padding:8px 12px}}';
     document.head.appendChild(s);
   }
-  function showBanner() {
-    if (document.getElementById('ul-cc')) return;
+  function showBanner(opener) {
+    var open = document.getElementById('ul-cc'); if (open) { open.querySelector('button').focus(); return; }
     css();
-    var d = document.createElement('div'); d.id = 'ul-cc'; d.className = 'ul-cc'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-labelledby', 'ul-cc-t');
+    var d = document.createElement('div'); d.id = 'ul-cc'; d.className = 'ul-cc'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-labelledby', 'ul-cc-t'); d.setAttribute('aria-describedby', 'ul-cc-d');
     function el(tag, text, attrs) { var x = document.createElement(tag); if (text) x.textContent = text; for (var k in attrs) x.setAttribute(k, attrs[k]); return x; }
     d.appendChild(el('h2', 'Cookies de medição e publicidade', { id: 'ul-cc-t' }));
-    var p = el('p', 'Podemos usar cookies do Google para medir o resultado dos nossos anúncios. Eles só são ativados se você aceitar, e a escolha pode ser mudada a qualquer momento. ');
+    var p = el('p', 'Usamos cookies do Google para medir nossos anúncios, só se você aceitar. Dá para mudar depois no rodapé. ', { id: 'ul-cc-d' });
     p.appendChild(el('a', 'Política de privacidade', { href: '/privacidade' })); p.appendChild(document.createTextNode('.'));
     d.appendChild(p);
     var row = el('div', '', { 'class': 'ul-b' });
@@ -183,15 +184,19 @@
     d.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       var ok = b.getAttribute('data-a') === '1';
-      saveConsent(ok); d.remove();
+      saveConsent(ok); d.remove(); if (opener) opener.focus();
       if (ok) loadGtm(); else { ssDel(SS); }
     });
-    document.body.appendChild(d);
+    // No começo do <body>: quem navega por teclado ou leitor de tela encontra o aviso primeiro.
+    // O foco só é movido quando a própria pessoa reabre o aviso pelo rodapé.
+    var skip = document.querySelector('.skip');
+    document.body.insertBefore(d, skip ? skip.nextSibling : document.body.firstChild);
+    if (opener) d.querySelector('button').focus();
   }
   function footerLink() {
     var n = document.querySelector('.foot nav') || document.querySelector('body > footer'); if (!n || !ENABLED) return;
     var a = document.createElement('a'); a.href = '#'; a.textContent = 'Preferências de cookies';
-    a.addEventListener('click', function (e) { e.preventDefault(); showBanner(); });
+    a.addEventListener('click', function (e) { e.preventDefault(); showBanner(a); });
     if (n.firstChild && n.tagName === 'NAV') n.insertBefore(a, n.firstChild);
     else { n.appendChild(document.createTextNode(' · ')); n.appendChild(a); }
   }

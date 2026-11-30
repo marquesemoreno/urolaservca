@@ -163,7 +163,7 @@ A cool petrol family (deep to teal) with mint tints, white cards, and one green 
 
 ## Layout
 
-Single column, content wrapper max 1180px with 24px side padding. Section padding is clamp(48px, 6vw, 100px). The hero panel is a two-column grid (1.05fr / .95fr) from 960px, with the portrait first on mobile at about 64% width (max 230px). Info chips are 3 columns from 860px, stacked below, pulled up with a negative margin of about 76 to 96px. Stat band is always 3 columns. Specialty bento is 1 column, 2 from 700px, 4 from 1040px with the feature tile spanning 2x2. Team grid is 2 columns on mobile, auto-fill min 200px from 700px. Steps are 3 columns from 860px. Contact splits 1fr/1fr from 960px.
+Single column, content wrapper max 1180px with 24px side padding. Section padding is clamp(48px, 6vw, 100px). The hero panel is a two-column grid (1.05fr / .95fr) from 960px, with the portrait first on mobile at about 46% width (max 164px), with tighter panel padding so the booking button fits the first screen. Info chips are 3 columns from 860px, stacked below, pulled up with a negative margin of about 76 to 96px. Stat band is always 3 columns. Specialty bento is 1 column, 2 from 700px, 4 from 1040px with the feature tile spanning 2x2. Team grid is 2 columns on mobile, auto-fill min 200px from 700px. Steps are 3 columns from 860px. Contact splits 1fr/1fr from 960px.
 
 Mobile rules (375px verified): the name chip centers under the portrait; non-feature specialty cards collapse to a compact row (avatar, text, arrow) with only one avatar; the floating WhatsApp button is hidden below 960px and the header collapses to a details menu; stat numerals never wrap.
 
