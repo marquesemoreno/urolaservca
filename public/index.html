@@ -780,10 +780,11 @@ a.skip:hover{color:#fff}
 .foot img{height:42px;width:auto;margin-bottom:10px}
 .foot a{color:var(--on-dark);display:inline-flex;align-items:center;min-height:44px}
 .foot p{max-width:620px}
-.foot nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.foot nav span{display:inline-flex;align-items:center;min-height:44px}
+.foot nav{display:flex;gap:0 18px;align-items:center;flex-wrap:wrap}
+.foot nav span{display:block;padding:10px 0;line-height:24px}
 .foot nav span a{display:inline;min-height:0;color:inherit;text-underline-offset:3px}
 .foot nav span a:hover{color:#fff}
+.foot nav span.by{display:inline;padding:0;white-space:nowrap}
 
 .float{position:fixed;right:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;background:#0F7A3F;color:#fff;min-height:52px;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);transition:background-color .25s var(--ease)}
 .float:hover{background:#0B6733;color:#fff}
@@ -1207,7 +1208,7 @@ a.skip:hover{color:#fff}
     <nav aria-label="Rodapé">
       <a href="/privacidade">Privacidade</a>
       <a href="/termos">Termos</a>
-      <span>© 2026 URO LASER LTDA · CNPJ 27.839.278/0001-03 · Site por <a href="https://www.tivdc.com.br/" target="_blank" rel="noopener">TIVDC</a></span>
+      <span>© 2026 URO LASER LTDA · CNPJ 27.839.278/0001-03 · <span class="by">Site por <a href="https://www.tivdc.com.br/" target="_blank" rel="noopener">TIVDC</a></span></span>
     </nav>
   </div>
 </footer>
