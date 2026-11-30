@@ -594,7 +594,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Manrope',system
 img{max-width:100%;display:block}
 a{color:var(--brand);text-underline-offset:3px}
 a:hover{color:var(--deep)}
-:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:8px}
+.hero-panel :focus-visible,.contact :focus-visible,.stats :focus-visible,.nb-panel :focus-visible,.nb-bar :focus-visible,.sp-feature:focus-visible,.foot :focus-visible{outline-color:var(--green)}
 ::selection{background:var(--green);color:var(--ink)}
 h1,h2,h3{margin:0;letter-spacing:-0.02em;text-wrap:balance;font-family:'Outfit','Manrope',system-ui,sans-serif}
 p{margin:0}
@@ -636,7 +637,7 @@ a.skip:hover{color:#fff}
 /* hero */
 .hero{padding:6px 0 0}
 .hero-panel{position:relative;border-radius:36px;background:linear-gradient(125deg,var(--deep) 0%,var(--brand) 48%,var(--teal) 100%);color:#fff;padding:clamp(28px,5vw,64px) clamp(26px,5vw,64px) clamp(110px,12vw,150px);display:grid;gap:28px;align-items:center}
-.hero h1{font-size:clamp(32px,5.2vw,62px);line-height:1.05;font-weight:700;letter-spacing:-0.03em}
+.hero h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;font-weight:700;letter-spacing:-0.03em}
 .hero .lead{margin-top:20px;font-size:clamp(17px,1.5vw,19px);color:var(--on-dark);max-width:50ch}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hero-doc{position:relative;justify-self:center;width:min(100%,420px)}
@@ -651,8 +652,8 @@ a.skip:hover{color:#fff}
   .hero-panel{grid-template-columns:1.05fr .95fr;gap:40px;padding-top:56px}
   .hero-doc{order:2;width:min(100%,440px)}
 }
-@media (max-width:959px){.hero-doc{order:-1;width:min(46%,164px);margin-bottom:22px}.hero-doc figure{aspect-ratio:4/4.2}
-.hero-panel{gap:18px;padding-top:24px;padding-left:20px;padding-right:20px}.hero .lead{margin-top:14px}.hero-cta{margin-top:20px}}
+@media (max-width:959px){.hero-doc{order:-1;width:100%;max-width:420px;display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center}.hero-doc .ring{display:none}.hero-doc figure{aspect-ratio:4/4.6}
+.hero-panel{gap:20px;padding-top:24px;padding-left:20px;padding-right:20px}.hero .lead{margin-top:14px}.hero-cta{margin-top:20px}}
 
 /* cartões que cruzam o hero */
 .chips{position:relative;z-index:2;display:grid;gap:14px;margin-top:clamp(-96px,-8vw,-76px);padding:0 clamp(14px,3vw,36px)}
@@ -704,7 +705,8 @@ a.skip:hover{color:#fff}
 .sp h3{font-size:clamp(21px,2vw,25px);font-weight:600;line-height:1.15}
 .sp p{margin-top:8px;color:var(--muted);font-size:15.5px;max-width:40ch}
 .sp .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.sp .go{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--brand);transition:background-color .25s var(--ease),color .25s var(--ease)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sp .go{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:700;flex:none;background:var(--soft);color:var(--brand);transition:background-color .25s var(--ease),color .25s var(--ease)}
 .sp-feature{background:linear-gradient(150deg,var(--deep),var(--brand));color:#fff;border-color:transparent;min-height:300px}
 .sp-feature h3{font-size:clamp(30px,3.4vw,42px)}
 .sp-feature p{color:var(--on-dark);font-size:17px;max-width:44ch}
@@ -712,8 +714,9 @@ a.skip:hover{color:#fff}
 .sp-docs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0;padding:0;list-style:none}
 .sp-docs li{display:flex;flex-direction:column;gap:8px}
 .sp-docs img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;border-radius:16px;background:var(--soft)}
-.sp-docs strong{font-size:14.5px;line-height:1.25;color:#fff}
-.sp-docs span{font-size:13.5px;color:var(--on-dark-muted);font-variant-numeric:tabular-nums}
+.sp-docs strong{font-size:15px;line-height:1.25;color:#fff}
+.sp-docs span{font-size:14px;color:var(--on-dark-muted);font-variant-numeric:tabular-nums}
+.sp .who small{display:block;font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}
 .sp .who{display:block;margin-top:10px;font-size:14.5px;font-weight:600;color:var(--deep)}
 .sp-feature .who{color:var(--on-dark)}
 @media (hover:hover){.sp:hover{transform:translateY(-4px);box-shadow:var(--lift);border-color:var(--green)}.sp:hover .go{background:var(--green);color:var(--ink)}}
@@ -729,6 +732,7 @@ a.skip:hover{color:#fff}
 .reg{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
 .lead-doc p{color:var(--muted);max-width:58ch}
 .lead-doc .info{max-width:70ch}
+@media (min-width:860px){.lead-doc{grid-template-columns:minmax(260px,360px) 1fr}.lead-doc img{aspect-ratio:4/5;height:100%}}
 .team{display:grid;gap:16px;grid-template-columns:repeat(2,1fr);margin:0;padding:0;list-style:none}
 @media (min-width:700px){.team{gap:18px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
 .doc{display:flex;flex-direction:column;gap:12px}
@@ -783,10 +787,11 @@ a.skip:hover{color:#fff}
 
 .float{position:fixed;right:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;background:#0F7A3F;color:#fff;min-height:52px;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);transition:background-color .25s var(--ease)}
 .float:hover{background:#0B6733;color:#fff}
-@media (max-width:959px){.float{display:none}}
+@media (max-width:959px){.float{opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.float.on,.float:focus-visible{opacity:1;visibility:visible}}
+.steps-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:24px}.steps-cta span{color:var(--muted);font-size:15px}
 
 .stat strong{white-space:nowrap}
-@media (max-width:959px){.doc-chip{left:50%;bottom:-26px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 56px);padding:10px 14px;font-size:13px;text-align:left}.doc-chip span{font-size:12.5px;white-space:nowrap}}
+@media (max-width:959px){.doc-chip{position:static;padding:10px 14px;font-size:14px}.doc-chip span{font-size:13.5px}}
 @media (max-width:699px){
   .sp:not(.sp-feature){min-height:0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:16px 18px}
   .sp:not(.sp-feature) .row{display:contents}
@@ -807,7 +812,7 @@ a.skip:hover{color:#fff}
 .nb-head h2 em{font-style:normal;color:#7FE0FF}
 .nb-head p{margin-top:16px;color:#DCE9F8;font-size:18px;max-width:58ch}
 .nb-strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px calc(-1*clamp(24px,4vw,56px)) 0;padding:0 clamp(24px,4vw,56px) 12px;scrollbar-width:thin;scrollbar-color:#7FE0FF transparent;scroll-padding-inline:clamp(24px,4vw,56px)}
-.nb-strip img{flex:none;height:clamp(220px,30vw,400px);width:auto;border-radius:20px;scroll-snap-align:start}
+.nb-strip img{flex:none;max-width:none;height:clamp(220px,30vw,400px);width:auto;border-radius:20px;scroll-snap-align:start}
 .nb-strip:focus-visible{outline-offset:-3px}
 .nb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
 .btn-cyan{background:#7FE0FF;color:#06295A}
@@ -825,6 +830,8 @@ a.skip:hover{color:#fff}
 @media (min-width:700px){.arts{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1040px){.arts{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms !important}}
+@media (max-width:699px){.bento{grid-template-columns:minmax(0,1fr)}.sp-feature .sp-docs{grid-template-columns:minmax(0,1fr)}.sp-feature .sp-docs li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center}.sp-feature .sp-docs img{grid-row:1/3;width:64px}.sp-feature .sp-docs strong{align-self:end}.sp-feature .sp-docs span{align-self:start}}
+@media (max-width:699px){.sp:not(.sp-feature){grid-template-columns:auto minmax(0,1fr);align-items:start;row-gap:12px}.sp:not(.sp-feature) .go{grid-column:2;justify-self:start}.sp:not(.sp-feature) .avs{grid-row:1}}
 </style>
 <script>if(Date.now()>=new Date('2026-12-01T00:00:00-03:00').getTime())document.documentElement.classList.add('nb-fim')</script>
 </head>
@@ -835,8 +842,8 @@ a.skip:hover{color:#fff}
   <div class="wrap"><div class="bar">
     <a class="logo" href="#topo"><img src="assets/logo-urolaser-petroleo.webp" alt="Urolaser Especialidades Médicas" width="420" height="120"></a>
     <nav class="nav" aria-label="Principal">
-      <a href="#consulta">Primeira consulta</a>
       <a href="#especialidades">Especialidades</a>
+      <a href="#consulta">Primeira consulta</a>
       <a href="#equipe">Equipe</a>
       <a href="#artigos">Artigos</a>
       <a href="#duvidas">Dúvidas</a>
@@ -845,10 +852,10 @@ a.skip:hover{color:#fff}
     <div class="top-actions">
       <a class="btn btn-primary" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.18-3.1.82.83-3.02-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 4.2c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.14s.92 2.48 1.05 2.65c.13.17 1.78 2.83 4.4 3.85 2.17.85 2.62.68 3.09.64.47-.04 1.52-.62 1.73-1.22.21-.6.21-1.11.15-1.22-.06-.11-.23-.17-.49-.3-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.58.13-.17.26-.66.84-.81 1-.15.18-.3.2-.56.07-.26-.13-1.1-.4-2.1-1.29-.77-.69-1.3-1.54-1.45-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.07-.13-.58-1.4-.8-1.92-.21-.5-.42-.43-.58-.44h-.5Z"/></svg>Agendar</a>
       <details class="menu">
-        <summary aria-label="Abrir menu">Menu</summary>
+        <summary>Menu</summary>
         <div class="menu-list">
-          <a href="#consulta">Primeira consulta</a>
           <a href="#especialidades">Especialidades</a>
+          <a href="#consulta">Primeira consulta</a>
           <a href="#equipe">Equipe</a>
           <a href="#artigos">Artigos</a>
           <a href="#duvidas">Dúvidas</a>
@@ -864,7 +871,7 @@ a.skip:hover{color:#fff}
   <div class="wrap">
     <div class="hero-panel">
       <div>
-        <h1>Seu urologista em Vitória da Conquista e uma equipe completa para cuidar de você.</h1>
+        <h1>Urologista em Vitória da Conquista, com equipe no mesmo lugar.</h1>
         <p class="lead">Atendimento liderado pelo Dr. Alan Pascoal e por uma equipe multidisciplinar. Consultas detalhadas e procedimentos a laser minimamente invasivos quando indicados.</p>
         <div class="hero-cta">
           <a class="btn btn-white" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.18-3.1.82.83-3.02-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 4.2c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.14s.92 2.48 1.05 2.65c.13.17 1.78 2.83 4.4 3.85 2.17.85 2.62.68 3.09.64.47-.04 1.52-.62 1.73-1.22.21-.6.21-1.11.15-1.22-.06-.11-.23-.17-.49-.3-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.58.13-.17.26-.66.84-.81 1-.15.18-.3.2-.56.07-.26-.13-1.1-.4-2.1-1.29-.77-.69-1.3-1.54-1.45-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.07-.13-.58-1.4-.8-1.92-.21-.5-.42-.43-.58-.44h-.5Z"/></svg>Agendar pelo WhatsApp</a>
@@ -881,7 +888,7 @@ a.skip:hover{color:#fff}
     </div>
     <div class="chips">
       <div class="chip"><p class="big">Seg a Qui, 07h–18h</p><p class="sub">Sexta, 07h–17h</p></div>
-      <div class="chip"><ul class="avs" aria-hidden="true"><li><img src="assets/equipe/dayana-feitoza-160.webp" alt="" width="160" height="200" loading="lazy"></li><li><img src="assets/equipe/indira-baqueiro-160.webp" alt="" width="160" height="200" loading="lazy"></li><li><img src="assets/equipe/antonio-carlos-160.webp" alt="" width="160" height="200" loading="lazy"></li><li><img src="assets/equipe/maryse-vanessa-160.webp" alt="" width="160" height="200" loading="lazy"></li><li><img src="assets/equipe/iuri-vasconcelos-160.webp" alt="" width="160" height="200" loading="lazy"></li></ul><p class="big">11 profissionais</p><p class="sub">Urologia, ginecologia, psiquiatria e mais</p></div>
+      <div class="chip"><ul class="avs" aria-hidden="true"><li><img src="assets/equipe/dayana-feitoza-160.webp" alt="" width="160" height="200" loading="lazy"></li><li><img src="assets/equipe/indira-baqueiro-160.webp" alt="" width="160" height="200" loading="lazy"></li><li><img src="assets/equipe/antonio-carlos-160.webp" alt="" width="160" height="200" loading="lazy"></li><li><img src="assets/equipe/maryse-vanessa-160.webp" alt="" width="160" height="200" loading="lazy"></li><li><img src="assets/equipe/iuri-vasconcelos-160.webp" alt="" width="160" height="200" loading="lazy"></li></ul><p class="big">Equipe no mesmo lugar</p><p class="sub">Urologia, ginecologia, psiquiatria e mais</p></div>
       <div class="chip"><p class="big">Ed. Altamirando Costa, Recreio - Sala 202</p><a class="link" href="https://www.google.com/maps/dir/?api=1&destination=Av.+Ot%C3%A1vio+Santos,+395,+Recreio,+Vit%C3%B3ria+da+Conquista+-+BA" target="_blank" rel="noopener">Traçar rota <svg class="arr" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
     </div>
     <div class="stats" id="numeros">
@@ -913,17 +920,48 @@ a.skip:hover{color:#fff}
   </div>
 </section>
 
-<section id="sobre" class="section">
-  <div class="wrap about">
-    <div>
-      <div class="sec-head" style="margin-bottom:20px"><h2>Clínica de urologia e saúde integrada em Vitória da Conquista.</h2></div>
-      <p class="about-lead"><strong>A Urolaser Especialidades Médicas é uma clínica de urologia e saúde integrada em Vitória da Conquista (BA)</strong>, na Av. Otávio Santos, 395, Sala 202. Reúne urologia, cirurgia pediátrica, ginecologia, coloproctologia, endocrinologia, psiquiatria, psicologia, nutrição e clínica médica, com procedimentos a laser minimamente invasivos. O atendimento é liderado pelo urologista Dr. Alan Pascoal (CRM-BA 27945, RQE 12941/13027).</p>
+<section id="especialidades" class="section">
+  <div class="wrap">
+    <div class="sec-head"><h2>Especialidades: urologia, ginecologia, coloproctologia e mais.</h2><p>Escolha uma especialidade para agendar pelo WhatsApp.</p></div>
+    <div class="bento">
+      <a class="sp sp-feature" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20de%20Urologia." target="_blank" rel="noopener">
+        <div><h3>Urologia</h3><p>Saúde da próstata, saúde sexual masculina (andrologia), cálculo renal, urologia infantil e cirurgias a laser minimamente invasivas.</p></div>
+        <ul class="sp-docs"><li><img src="assets/equipe/alan-pascoal-480.webp" srcset="assets/equipe/alan-pascoal-160.webp 160w, assets/equipe/alan-pascoal-480.webp 480w" sizes="170px" alt="Dr. Alan Pascoal" width="1080" height="1350" loading="lazy"><strong>Dr. Alan Pascoal</strong><span>CRM-BA 27945 · RQE 12941 / 13027</span></li><li><img src="assets/equipe/danilo-andrade-480.webp" srcset="assets/equipe/danilo-andrade-160.webp 160w, assets/equipe/danilo-andrade-480.webp 480w" sizes="170px" alt="Dr. Danilo Andrade" width="1122" height="1402" loading="lazy"><strong>Dr. Danilo Andrade</strong><span>CRM 25125 · RQE 21888 / 21889</span></li><li><img src="assets/equipe/antonio-carlos-480.webp" srcset="assets/equipe/antonio-carlos-160.webp 160w, assets/equipe/antonio-carlos-480.webp 480w" sizes="170px" alt="Dr. Antônio Carlos" width="1122" height="1402" loading="lazy"><strong>Dr. Antônio Carlos</strong><span>CRM 31794 · RQE 19549 / 23284</span></li></ul>
+        <div class="row" style="justify-content:flex-end"><span class="go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.18-3.1.82.83-3.02-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 4.2c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.14s.92 2.48 1.05 2.65c.13.17 1.78 2.83 4.4 3.85 2.17.85 2.62.68 3.09.64.47-.04 1.52-.62 1.73-1.22.21-.6.21-1.11.15-1.22-.06-.11-.23-.17-.49-.3-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.58.13-.17.26-.66.84-.81 1-.15.18-.3.2-.56.07-.26-.13-1.1-.4-2.1-1.29-.77-.69-1.3-1.54-1.45-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.07-.13-.58-1.4-.8-1.92-.21-.5-.42-.43-.58-.44h-.5Z"/></svg>Agendar<span class="vh"> pelo WhatsApp</span></span></div>
+      </a>
+      <a class="sp" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20de%20Ginecologia." target="_blank" rel="noopener">
+        <div><h3>Ginecologia</h3><p>Saúde integral feminina e prevenção.</p><span class="who">Com Dra. Dayana Feitoza <small>CRM-BA 37364 · RQE 22769</small></span></div>
+        <div class="row"><ul class="avs" aria-hidden="true"><li><img src="assets/equipe/dayana-feitoza-160.webp" alt="" width="160" height="200" loading="lazy"></li></ul><span class="go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.18-3.1.82.83-3.02-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 4.2c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.14s.92 2.48 1.05 2.65c.13.17 1.78 2.83 4.4 3.85 2.17.85 2.62.68 3.09.64.47-.04 1.52-.62 1.73-1.22.21-.6.21-1.11.15-1.22-.06-.11-.23-.17-.49-.3-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.58.13-.17.26-.66.84-.81 1-.15.18-.3.2-.56.07-.26-.13-1.1-.4-2.1-1.29-.77-.69-1.3-1.54-1.45-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.07-.13-.58-1.4-.8-1.92-.21-.5-.42-.43-.58-.44h-.5Z"/></svg>Agendar<span class="vh"> pelo WhatsApp</span></span></div>
+      </a>
+      <a class="sp" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20de%20Coloproctologia." target="_blank" rel="noopener">
+        <div><h3>Coloproctologia</h3><p>Doenças do cólon e do reto, com procedimentos a laser.</p><span class="who">Com Dra. Indira Baqueiro <small>CRM-BA 22127</small></span></div>
+        <div class="row"><ul class="avs" aria-hidden="true"><li><img src="assets/equipe/indira-baqueiro-160.webp" alt="" width="160" height="200" loading="lazy"></li></ul><span class="go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.18-3.1.82.83-3.02-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 4.2c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.14s.92 2.48 1.05 2.65c.13.17 1.78 2.83 4.4 3.85 2.17.85 2.62.68 3.09.64.47-.04 1.52-.62 1.73-1.22.21-.6.21-1.11.15-1.22-.06-.11-.23-.17-.49-.3-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.58.13-.17.26-.66.84-.81 1-.15.18-.3.2-.56.07-.26-.13-1.1-.4-2.1-1.29-.77-.69-1.3-1.54-1.45-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.07-.13-.58-1.4-.8-1.92-.21-.5-.42-.43-.58-.44h-.5Z"/></svg>Agendar<span class="vh"> pelo WhatsApp</span></span></div>
+      </a>
+      <a class="sp" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20de%20Cirurgia%20pedi%C3%A1trica." target="_blank" rel="noopener">
+        <div><h3>Cirurgia pediátrica</h3><p>Cirurgia para crianças, com avaliação em consulta.</p><span class="who">Com Dr. Luciano Martins <small>CRM 15183 · RQE 7732</small></span></div>
+        <div class="row"><ul class="avs" aria-hidden="true"><li><img src="assets/equipe/luciano-martins-160.webp" alt="" width="160" height="200" loading="lazy"></li></ul><span class="go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.18-3.1.82.83-3.02-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 4.2c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.14s.92 2.48 1.05 2.65c.13.17 1.78 2.83 4.4 3.85 2.17.85 2.62.68 3.09.64.47-.04 1.52-.62 1.73-1.22.21-.6.21-1.11.15-1.22-.06-.11-.23-.17-.49-.3-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.58.13-.17.26-.66.84-.81 1-.15.18-.3.2-.56.07-.26-.13-1.1-.4-2.1-1.29-.77-.69-1.3-1.54-1.45-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.07-.13-.58-1.4-.8-1.92-.21-.5-.42-.43-.58-.44h-.5Z"/></svg>Agendar<span class="vh"> pelo WhatsApp</span></span></div>
+      </a>
+      <a class="sp" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20de%20Endocrinologia." target="_blank" rel="noopener">
+        <div><h3>Endocrinologia</h3><p>Endocrinologia e metabologia.</p><span class="who">Com Dra. Maryse Vannessa <small>CRM-BA 27032</small></span></div>
+        <div class="row"><ul class="avs" aria-hidden="true"><li><img src="assets/equipe/maryse-vanessa-160.webp" alt="" width="160" height="200" loading="lazy"></li></ul><span class="go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.18-3.1.82.83-3.02-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 4.2c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.14s.92 2.48 1.05 2.65c.13.17 1.78 2.83 4.4 3.85 2.17.85 2.62.68 3.09.64.47-.04 1.52-.62 1.73-1.22.21-.6.21-1.11.15-1.22-.06-.11-.23-.17-.49-.3-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.58.13-.17.26-.66.84-.81 1-.15.18-.3.2-.56.07-.26-.13-1.1-.4-2.1-1.29-.77-.69-1.3-1.54-1.45-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.07-.13-.58-1.4-.8-1.92-.21-.5-.42-.43-.58-.44h-.5Z"/></svg>Agendar<span class="vh"> pelo WhatsApp</span></span></div>
+      </a>
+      <a class="sp" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20de%20Psiquiatria." target="_blank" rel="noopener">
+        <div><h3>Psiquiatria</h3><p>Acompanhamento médico em saúde mental.</p><span class="who">Com Dr. Iuri Vasconcelos <small>CRM 28678</small></span></div>
+        <div class="row"><ul class="avs" aria-hidden="true"><li><img src="assets/equipe/iuri-vasconcelos-160.webp" alt="" width="160" height="200" loading="lazy"></li></ul><span class="go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.18-3.1.82.83-3.02-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 4.2c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.14s.92 2.48 1.05 2.65c.13.17 1.78 2.83 4.4 3.85 2.17.85 2.62.68 3.09.64.47-.04 1.52-.62 1.73-1.22.21-.6.21-1.11.15-1.22-.06-.11-.23-.17-.49-.3-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.58.13-.17.26-.66.84-.81 1-.15.18-.3.2-.56.07-.26-.13-1.1-.4-2.1-1.29-.77-.69-1.3-1.54-1.45-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.07-.13-.58-1.4-.8-1.92-.21-.5-.42-.43-.58-.44h-.5Z"/></svg>Agendar<span class="vh"> pelo WhatsApp</span></span></div>
+      </a>
+      <a class="sp" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20de%20Psicologia." target="_blank" rel="noopener">
+        <div><h3>Psicologia</h3><p>Psicologia e neuropsicologia.</p><span class="who">Com Ione Freitas <small>CRP 03/11725</small></span></div>
+        <div class="row"><ul class="avs" aria-hidden="true"><li><img src="assets/equipe/ione-freitas-160.webp" alt="" width="160" height="200" loading="lazy"></li></ul><span class="go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.18-3.1.82.83-3.02-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 4.2c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.14s.92 2.48 1.05 2.65c.13.17 1.78 2.83 4.4 3.85 2.17.85 2.62.68 3.09.64.47-.04 1.52-.62 1.73-1.22.21-.6.21-1.11.15-1.22-.06-.11-.23-.17-.49-.3-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.58.13-.17.26-.66.84-.81 1-.15.18-.3.2-.56.07-.26-.13-1.1-.4-2.1-1.29-.77-.69-1.3-1.54-1.45-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.07-.13-.58-1.4-.8-1.92-.21-.5-.42-.43-.58-.44h-.5Z"/></svg>Agendar<span class="vh"> pelo WhatsApp</span></span></div>
+      </a>
+      <a class="sp" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20de%20Nutri%C3%A7%C3%A3o." target="_blank" rel="noopener">
+        <div><h3>Nutrição clínica</h3><p>Acompanhamento nutricional.</p><span class="who">Com Dra. Lívia Vasconcelos <small>CRN 7628</small></span></div>
+        <div class="row"><ul class="avs" aria-hidden="true"><li><img src="assets/equipe/livia-vasconcelos-160.webp" alt="" width="160" height="200" loading="lazy"></li></ul><span class="go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.18-3.1.82.83-3.02-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 4.2c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.14s.92 2.48 1.05 2.65c.13.17 1.78 2.83 4.4 3.85 2.17.85 2.62.68 3.09.64.47-.04 1.52-.62 1.73-1.22.21-.6.21-1.11.15-1.22-.06-.11-.23-.17-.49-.3-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.58.13-.17.26-.66.84-.81 1-.15.18-.3.2-.56.07-.26-.13-1.1-.4-2.1-1.29-.77-.69-1.3-1.54-1.45-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.07-.13-.58-1.4-.8-1.92-.21-.5-.42-.43-.58-.44h-.5Z"/></svg>Agendar<span class="vh"> pelo WhatsApp</span></span></div>
+      </a>
+      <a class="sp" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20de%20Cl%C3%ADnica%20m%C3%A9dica." target="_blank" rel="noopener">
+        <div><h3>Clínica médica</h3><p>Clínica geral e manejo de obesidade.</p><span class="who">Com Dra. Thamiris Carvalho <small>CRM 49159</small></span></div>
+        <div class="row"><ul class="avs" aria-hidden="true"><li><img src="assets/equipe/thamiris-carvalho-160.webp" alt="" width="160" height="200" loading="lazy"></li></ul><span class="go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.18-3.1.82.83-3.02-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 4.2c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.14s.92 2.48 1.05 2.65c.13.17 1.78 2.83 4.4 3.85 2.17.85 2.62.68 3.09.64.47-.04 1.52-.62 1.73-1.22.21-.6.21-1.11.15-1.22-.06-.11-.23-.17-.49-.3-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.58.13-.17.26-.66.84-.81 1-.15.18-.3.2-.56.07-.26-.13-1.1-.4-2.1-1.29-.77-.69-1.3-1.54-1.45-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.07-.13-.58-1.4-.8-1.92-.21-.5-.42-.43-.58-.44h-.5Z"/></svg>Agendar<span class="vh"> pelo WhatsApp</span></span></div>
+      </a>
     </div>
-    <ul class="points">
-      <li><strong>Atendimento acolhedor</strong><span>Consultas detalhadas e empáticas, com tempo para ouvir você.</span></li>
-      <li><strong>Equipe no mesmo lugar</strong><span>Nove áreas de atendimento conversam entre si e acompanham você de perto.</span></li>
-      <li><strong>Tecnologia a laser</strong><span>Procedimentos minimamente invasivos, com indicação definida pelo médico em consulta.</span></li>
-    </ul>
   </div>
 </section>
 
@@ -935,52 +973,8 @@ a.skip:hover{color:#fff}
       <li><strong>Conversa com o médico</strong><span>Você não precisa saber o que tem para marcar. Conte o que está sentindo, com calma e sem pressa.</span></li>
       <li><strong>Você sai com um plano</strong><span>O médico explica o que encontrou e, se necessário, indica exames ou tratamento.</span></li>
     </ol>
+    <div class="steps-cta"><a class="btn btn-primary" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.18-3.1.82.83-3.02-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 4.2c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.14s.92 2.48 1.05 2.65c.13.17 1.78 2.83 4.4 3.85 2.17.85 2.62.68 3.09.64.47-.04 1.52-.62 1.73-1.22.21-.6.21-1.11.15-1.22-.06-.11-.23-.17-.49-.3-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.58.13-.17.26-.66.84-.81 1-.15.18-.3.2-.56.07-.26-.13-1.1-.4-2.1-1.29-.77-.69-1.3-1.54-1.45-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.07-.13-.58-1.4-.8-1.92-.21-.5-.42-.43-.58-.44h-.5Z"/></svg>Agendar pelo WhatsApp</a><span>Atendimento: segunda a quinta, 07h–18h; sexta, 07h–17h.</span></div>
     <p class="note">Dor muito forte ou sintomas súbitos? Procure um pronto-socorro ou ligue para o SAMU (192).</p>
-  </div>
-</section>
-
-<section id="especialidades" class="section">
-  <div class="wrap">
-    <div class="sec-head"><h2>Especialidades: urologia, ginecologia e coloproctologia.</h2><p>Toque em uma especialidade para agendar pelo WhatsApp.</p></div>
-    <div class="bento">
-      <a class="sp sp-feature" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20de%20Urologia." target="_blank" rel="noopener" aria-label="Urologia: agendar pelo WhatsApp">
-        <div><h3>Urologia</h3><p>Saúde da próstata, saúde sexual masculina (andrologia), cálculo renal, urologia infantil e cirurgias a laser minimamente invasivas.</p></div>
-        <ul class="sp-docs"><li><img src="assets/equipe/alan-pascoal-480.webp" srcset="assets/equipe/alan-pascoal-160.webp 160w, assets/equipe/alan-pascoal-480.webp 480w" sizes="170px" alt="Dr. Alan Pascoal" width="1080" height="1350" loading="lazy"><strong>Dr. Alan Pascoal</strong><span>CRM-BA 27945</span></li><li><img src="assets/equipe/danilo-andrade-480.webp" srcset="assets/equipe/danilo-andrade-160.webp 160w, assets/equipe/danilo-andrade-480.webp 480w" sizes="170px" alt="Dr. Danilo Andrade" width="1122" height="1402" loading="lazy"><strong>Dr. Danilo Andrade</strong><span>CRM 25125</span></li><li><img src="assets/equipe/antonio-carlos-480.webp" srcset="assets/equipe/antonio-carlos-160.webp 160w, assets/equipe/antonio-carlos-480.webp 480w" sizes="170px" alt="Dr. Antônio Carlos" width="1122" height="1402" loading="lazy"><strong>Dr. Antônio Carlos</strong><span>CRM 31794</span></li></ul>
-        <div class="row" style="justify-content:flex-end"><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
-      </a>
-      <a class="sp" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20de%20Ginecologia." target="_blank" rel="noopener" aria-label="Ginecologia: agendar pelo WhatsApp">
-        <div><h3>Ginecologia</h3><p>Saúde integral feminina e prevenção.</p><span class="who">Com Dra. Dayana Feitoza</span></div>
-        <div class="row"><ul class="avs" aria-hidden="true"><li><img src="assets/equipe/dayana-feitoza-160.webp" alt="" width="160" height="200" loading="lazy"></li></ul><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
-      </a>
-      <a class="sp" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20de%20Coloproctologia." target="_blank" rel="noopener" aria-label="Coloproctologia: agendar pelo WhatsApp">
-        <div><h3>Coloproctologia</h3><p>Patologias de cólon e reto, com procedimentos a laser.</p><span class="who">Com Dra. Indira Baqueiro</span></div>
-        <div class="row"><ul class="avs" aria-hidden="true"><li><img src="assets/equipe/indira-baqueiro-160.webp" alt="" width="160" height="200" loading="lazy"></li></ul><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
-      </a>
-      <a class="sp" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20de%20Cirurgia%20pedi%C3%A1trica." target="_blank" rel="noopener" aria-label="Cirurgia pediátrica: agendar pelo WhatsApp">
-        <div><h3>Cirurgia pediátrica</h3><p>Cirurgia para crianças, com avaliação em consulta.</p><span class="who">Com Dr. Luciano Martins</span></div>
-        <div class="row"><ul class="avs" aria-hidden="true"><li><img src="assets/equipe/luciano-martins-160.webp" alt="" width="160" height="200" loading="lazy"></li></ul><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
-      </a>
-      <a class="sp" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20de%20Endocrinologia." target="_blank" rel="noopener" aria-label="Endocrinologia: agendar pelo WhatsApp">
-        <div><h3>Endocrinologia</h3><p>Endocrinologia e metabologia.</p><span class="who">Com Dra. Maryse Vannessa</span></div>
-        <div class="row"><ul class="avs" aria-hidden="true"><li><img src="assets/equipe/maryse-vanessa-160.webp" alt="" width="160" height="200" loading="lazy"></li></ul><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
-      </a>
-      <a class="sp" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20de%20Psiquiatria." target="_blank" rel="noopener" aria-label="Psiquiatria: agendar pelo WhatsApp">
-        <div><h3>Psiquiatria</h3><p>Acompanhamento médico em saúde mental.</p><span class="who">Com Dr. Iuri Vasconcelos</span></div>
-        <div class="row"><ul class="avs" aria-hidden="true"><li><img src="assets/equipe/iuri-vasconcelos-160.webp" alt="" width="160" height="200" loading="lazy"></li></ul><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
-      </a>
-      <a class="sp" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20de%20Psicologia." target="_blank" rel="noopener" aria-label="Psicologia: agendar pelo WhatsApp">
-        <div><h3>Psicologia</h3><p>Psicologia e neuropsicologia.</p><span class="who">Com Ione Freitas</span></div>
-        <div class="row"><ul class="avs" aria-hidden="true"><li><img src="assets/equipe/ione-freitas-160.webp" alt="" width="160" height="200" loading="lazy"></li></ul><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
-      </a>
-      <a class="sp" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20de%20Nutri%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Nutrição clínica: agendar pelo WhatsApp">
-        <div><h3>Nutrição clínica</h3><p>Acompanhamento nutricional.</p><span class="who">Com Dra. Lívia Vasconcelos</span></div>
-        <div class="row"><ul class="avs" aria-hidden="true"><li><img src="assets/equipe/livia-vasconcelos-160.webp" alt="" width="160" height="200" loading="lazy"></li></ul><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
-      </a>
-      <a class="sp" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta%20de%20Cl%C3%ADnica%20m%C3%A9dica." target="_blank" rel="noopener" aria-label="Clínica médica: agendar pelo WhatsApp">
-        <div><h3>Clínica médica</h3><p>Clínica geral e manejo de obesidade.</p><span class="who">Com Dra. Thamiris Carvalho</span></div>
-        <div class="row"><ul class="avs" aria-hidden="true"><li><img src="assets/equipe/thamiris-carvalho-160.webp" alt="" width="160" height="200" loading="lazy"></li></ul><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
-      </a>
-    </div>
   </div>
 </section>
 
@@ -988,6 +982,7 @@ a.skip:hover{color:#fff}
   <div class="wrap">
     <div class="sec-head"><h2>Corpo clínico: equipe multidisciplinar, um só cuidado.</h2></div>
     <div class="lead-doc">
+      <img src="assets/equipe/alan-pascoal-480.webp" srcset="assets/equipe/alan-pascoal-480.webp 480w, assets/equipe/alan-pascoal-800.webp 800w" sizes="(min-width:860px) 360px, 100vw" alt="Dr. Alan Pascoal" width="480" height="600" loading="lazy">
       <div class="info">
         <h3>Dr. Alan Pascoal</h3>
         <span class="reg">Urologista e diretor técnico · CRM-BA 27945 · RQE 12941 / 13027</span>
@@ -1040,14 +1035,28 @@ a.skip:hover{color:#fff}
   </div>
 </section>
 
+<section id="sobre" class="section">
+  <div class="wrap about">
+    <div>
+      <div class="sec-head" style="margin-bottom:20px"><h2>Clínica de urologia e saúde integrada em Vitória da Conquista.</h2></div>
+      <p class="about-lead"><strong>A Urolaser Especialidades Médicas é uma clínica de urologia e saúde integrada em Vitória da Conquista (BA)</strong>, na Av. Otávio Santos, 395, Sala 202. O atendimento é liderado pelo urologista Dr. Alan Pascoal (CRM-BA 27945, RQE 12941/13027).</p>
+    </div>
+    <ul class="points">
+      <li><strong>Atendimento acolhedor</strong><span>Consultas detalhadas e empáticas, com tempo para ouvir você.</span></li>
+      <li><strong>Equipe no mesmo lugar</strong><span>Nove áreas de atendimento conversam entre si e acompanham você de perto.</span></li>
+      <li><strong>Tecnologia a laser</strong><span>Procedimentos minimamente invasivos, com indicação definida pelo médico em consulta.</span></li>
+    </ul>
+  </div>
+</section>
+
 <section id="artigos" class="section">
   <div class="wrap">
     <div class="sec-head"><h2>Artigos para entender melhor a sua saúde.</h2><p>Informação em linguagem simples, escrita pela equipe da Urolaser.</p></div>
     <div class="arts">
-      <a class="art" href="/artigos/novembro-azul-saude-do-homem"><h3>Novembro Azul: como cuidar da saúde do homem</h3><p>Novembro Azul lembra a importância da prevenção. Veja por que os homens adiam a consulta e o que conversar com o urologista.</p><span class="lnk">Ler artigo</span></a>
       <a class="art" href="/artigos/quando-procurar-um-urologista"><h3>Quando procurar um urologista? Sinais e mitos</h3><p>Saiba quando procurar um urologista além do exame de próstata: sintomas urinários, infecções, cálculos e saúde sexual.</p><span class="lnk">Ler artigo</span></a>
       <a class="art" href="/artigos/biopsia-de-prostata"><h3>Biópsia de próstata: o que é e o que esperar</h3><p>Entenda por que o médico pede a biópsia de próstata, como o exame é feito, com anestesia, e como se preparar.</p><span class="lnk">Ler artigo</span></a>
       <a class="art" href="/artigos/ardencia-ao-urinar-e-outros-sinais"><h3>Ardência ao urinar e outros sinais de alerta</h3><p>Feridas, ardência ao urinar, coceira, secreção e dor na relação podem indicar infecções. Saiba quando buscar avaliação.</p><span class="lnk">Ler artigo</span></a>
+      <a class="art" href="/artigos/novembro-azul-saude-do-homem"><h3>Novembro Azul: como cuidar da saúde do homem</h3><p>Novembro Azul lembra a importância da prevenção. Veja por que os homens adiam a consulta e o que conversar com o urologista.</p><span class="lnk">Ler artigo</span></a>
     </div>
     <p style="margin-top:20px"><a href="/artigos" style="font-weight:700">Ver todos os artigos</a></p>
   </div>
@@ -1194,6 +1203,14 @@ a.skip:hover{color:#fff}
   </div>
 </footer>
 <a class="float" href="https://wa.me/5577999257550?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.18-3.1.82.83-3.02-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 4.2c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.14s.92 2.48 1.05 2.65c.13.17 1.78 2.83 4.4 3.85 2.17.85 2.62.68 3.09.64.47-.04 1.52-.62 1.73-1.22.21-.6.21-1.11.15-1.22-.06-.11-.23-.17-.49-.3-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.58.13-.17.26-.66.84-.81 1-.15.18-.3.2-.56.07-.26-.13-1.1-.4-2.1-1.29-.77-.69-1.3-1.54-1.45-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.07-.13-.58-1.4-.8-1.92-.21-.5-.42-.43-.58-.44h-.5Z"/></svg>WhatsApp</a>
+<script>
+// botão flutuante: no celular só aparece depois que o botão do topo sai da tela, e some no rodapé
+(function(){var f=document.querySelector('.float'),c=document.querySelector('.hero-cta'),t=document.querySelector('.foot');
+if(!f||!c||!('IntersectionObserver' in window))return;var past=false,foot=false;
+new IntersectionObserver(function(l){l.forEach(function(e){if(e.target===c)past=!e.isIntersecting&&e.boundingClientRect.top<0;else foot=e.isIntersecting});
+f.classList.toggle('on',past&&!foot)}).observe(c);
+var o=new IntersectionObserver(function(l){foot=l[0].isIntersecting;f.classList.toggle('on',past&&!foot)});if(t)o.observe(t);})();
+</script>
 <script>
 (function(){var b=document.querySelector('.map-btn');if(!b)return;
 b.addEventListener('click',function(){var f=document.querySelector('.map-frame'),i=document.createElement('iframe');
